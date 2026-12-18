@@ -61,7 +61,9 @@ function playCard(who, idx){
       S.comboUsed=true; const dealt=hurt(foe,3); S.damageDealt+=dealt; draw(me,1);
       banner(`✦ STARFORGE COMBO! Two ${SUITS[c.suit].name} cards: +3 damage and draw 1 ✦`);
       beep(880,.25); beep(1320,.3);
-    } else banner('Keep going, or end your turn when your energy is spent.');
+    } else if (S.suitsPlayed[c.suit]===1 && !S.comboUsed)
+      banner(`One ${SUITS[c.suit].name} card played — one more ${SUITS[c.suit].name} this turn triggers the Starforge combo!`);
+    else banner('Keep going, or end your turn when your energy is spent.');
   }
   checkEnd(); render(); return true;
 }
