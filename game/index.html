@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starforge Duel — a card game</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">✦ STARFORGE DUEL</div>
+    <div id="turnInfo">Turn 1 · Your move</div>
+    <div class="headBtns"><button id="rulesBtn">How to play</button><button id="soundBtn">Sound: on</button><button id="restartBtn">Restart</button></div>
+  </header>
+
+  <section id="table">
+    <div class="side opponent">
+      <div class="portrait foePortrait"><span>♞</span></div>
+      <div class="who"><h2>Morgath, Ash Warden</h2><div class="bar"><i id="foeHpBar"></i></div>
+      <div class="stats" id="foeStats"></div></div>
+      <div class="miniHand" id="foeHand"></div>
+      <div class="pile">Deck <b id="foeDeck">19</b></div>
+    </div>
+
+    <div id="arena">
+      <div id="played"></div>
+      <div id="banner">Play a card — match two of a suit in one turn for a Starforge combo!</div>
+      <div id="log"></div>
+    </div>
+
+    <div class="side player">
+      <div class="portrait heroPortrait"><span>✦</span></div>
+      <div class="who"><h2>You, the Starforger</h2><div class="bar hero"><i id="heroHpBar"></i></div>
+      <div class="stats" id="heroStats"></div></div>
+      <div id="energy"></div>
+      <div class="pile">Deck <b id="heroDeck">19</b><br>Discard <b id="heroDiscard">0</b></div>
+      <button id="endBtn">End Turn ⏎</button>
+    </div>
+  </section>
+
+  <section id="handWrap"><div id="hand"></div>
+  <p class="hint">Click a glowing card (or press 1–7) to play it · E = end turn · R = restart · Hover a card to read it</p></section>
+
+  <div id="overlay">
+    <div class="panel">
+      <div class="sigil">✦</div><h1>STARFORGE<br>DUEL</h1>
+      <p class="tag">Forge starlight into cards. Out-duel Morgath, the Ash Warden,<br>in a fast tactical card battle.</p>
+      <div class="how">
+        <div><b>⚡ Energy</b><span>Spend it to play cards. It grows as turns pass.</span></div>
+        <div><b>✦ Combo</b><span>Two cards of one suit in a turn: +3 damage &amp; draw 1.</span></div>
+        <div><b>🛡 Shield</b><span>Blocks damage before your 30 life is touched.</span></div>
+        <div><b>🏆 Win</b><span>Bring Morgath to 0 life before he does the same to you.</span></div>
+      </div>
+      <button id="startBtn">▶ &nbsp;Begin the Duel</button>
+      <p class="keys">Mouse or keys 1–7 · E end turn · R restart</p>
+    </div>
+  </div>
+
+  <div id="endOverlay" class="hidden"><div class="panel">
+    <div class="sigil" id="endSigil">🏆</div><h1 id="endTitle">VICTORY</h1>
+    <p class="tag" id="endText"></p><div class="scoreBox" id="scoreBox"></div>
+    <button id="againBtn">↻ &nbsp;Duel Again</button>
+  </div></div>
+
+  <div id="rules" class="hidden"><div class="panel small">
+    <h1>How to play</h1>
+    <p>You and Morgath each start at <b>30 life</b> with a 24-card deck and 5 cards in hand.</p>
+    <p>Each turn you gain energy (3, growing to 6) and draw 2 cards. Click a card you can afford to play it: attacks hit Morgath, shields protect you, some cards heal, burn, or draw.</p>
+    <p><b>Starforge combo:</b> play two cards of the same suit (Ember 🔥, Tide 🌊, Thorn 🌿, Star ✦) in one turn for +3 damage and a free draw — once per turn.</p>
+    <p>Burn deals damage at the start of the victim's turn. When a deck runs out, its discard is shuffled back in. First to reduce the other to 0 life wins.</p>
+    <button id="closeRules">Back to the duel</button>
+  </div></div>
+</div>
+<script src="game.js"></script>
+</body></html>
